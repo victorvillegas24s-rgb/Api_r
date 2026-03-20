@@ -1,66 +1,61 @@
-const db = require('../../connection');
+const db = require('../models/connection');
 
 function saludo(req, res){
     res.send("hello world");
 }
 
-function todos(req, res){
+async function todos(req, res){
     try {
-            const query = "SELECT * FROM usuarios";
-            const resultado =  db.query(query);
-    
-            res.json(resultado.rows); 
-            
-        } catch (err) {
-            console.error(err);
-            res.status(500).send("Error");''
-        }
+        const query = "SELECT * FROM usuarios";
+        const resultado = await db.query(query);
+        res.json(resultado.rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error");
+    }
 }
 
-function actualizar (req, res){
-        const { id } = req.params;
-        const { usuario, password } = req.body; 
-        try {
-            
-            const query = "UPDATE usuarios SET usuario = $1, password = $2 WHERE id = $3";
-            db.query(query, [usuario, password, id]);
-    
-            res.json({
-                mensaje: "Recurso actualizado con éxito",
-                id: id
-            });
-        } catch (err) {
-            console.error(err);
-            res.status(500).send("Error al actualizar los datos");
-        }
-}
-
-function eliminar (req, res){
-    const { id } = req.params; 
-        try {
-            const query = "DELETE FROM usuarios WHERE id = $1";
-            db.query(query, [id]);
-    
-            res.json({
-                mensaje: "Registro eliminado correctamente",
-                id: id
-            });
-        } catch (err) {
-            console.error(err);
-            res.status(500).send("Error al intentar eliminar el registro");
-        }
-}
-
-function insertar(req, res){
+async function actualizar (req, res){
+    const { id } = req.params;
+    const { usuario, password } = req.body;
     try {
-          const { usuario, password } = req.body;
-          const query = "INSERT INTO usuarios (usuario, password) VALUES ($1, $2)";
-          db.query(query, [usuario, password]);
-        } catch (err) {
-            console.error(err);
-            res.status(500).send("Error al insertar datos");
-        }
-        res.send("Datos insertados"); 
+        const query = "UPDATE usuarios SET usuario = $1, password = $2 WHERE id = $3";
+        await db.query(query, [usuario, password, id]);
+        res.json({
+            mensaje: "Recurso actualizado con éxito",
+            id: id
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error al actualizar los datos");
+    }
+}
+
+async function eliminar (req, res){
+    const { id } = req.params;
+    try {
+        const query = "DELETE FROM usuarios WHERE id = $1";
+        await db.query(query, [id]);
+        res.json({
+            mensaje: "Registro eliminado correctamente",
+            id: id
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error al intentar eliminar el registro");
+    }
+}
+
+async function insertar(req, res){
+    try {
+        const { usuario, password } = req.body;
+        const query = "INSERT INTO usuarios (usuario, password) VALUES ($1, $2)";
+        await db.query(query, [usuario, password]);
+        res.send("Datos insertados");
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error al insertar datos");
+    }
 }
 
 async function porid(req, res){
@@ -77,21 +72,20 @@ async function porid(req, res){
         }
 }
 
-function actu(req, res){
+async function actu(req, res){
     const { id } = req.params;
-       const { password } = req.body; 
-       try {
-            const query = "UPDATE usuarios SET password = $1 WHERE id = $2";
-            db.query(query, [password, id]);
-    
-            res.json({
-                mensaje: "Contraseña actualizada con éxito",
-                id: id
-            });
-        } catch (err) {
-            console.error(err);
-            res.status(500).send("Error al actualizar la contraseña");
-        }
+    const { password } = req.body;
+    try {
+        const query = "UPDATE usuarios SET password = $1 WHERE id = $2";
+        await db.query(query, [password, id]);
+        res.json({
+            mensaje: "Contraseña actualizada con éxito",
+            id: id
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error al actualizar la contraseña");
+    }
 }
 
 module.exports = {

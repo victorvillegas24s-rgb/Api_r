@@ -11,7 +11,8 @@ router.post("/nuevo_carro", functiones.nuevo_carro);//funka
 
 router.delete("/eliminar_carro/:id", functiones.eliminar_carro);//funka
 
-router.put("/marca_modelo/:id", functiones.marca_modelo);//funka
+router.put("/marca_modelo/:id", functiones.marca_modelo)
+router.put("/:id", functiones.actualizar_carro) // PUT /api/carros/:id
 
 router.get("/lista_carros", functiones.lista_carros); //funka
 
