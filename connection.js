@@ -8,7 +8,8 @@ const pool = new Pool({
     password: process.env.PASSWORD, 
     host: process.env.DB_HOST,    
     port: process.env.DB_PORT,    
-    database: process.env.DB_NAME 
+    database: process.env.DB_NAME,
+    ssl:true
 });
 
 module.exports = {
