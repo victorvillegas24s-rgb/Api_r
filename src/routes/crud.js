@@ -1,21 +1,15 @@
 const express = require('express');
 const router = express.Router();
 
-const functiones = require('../controller/crud');
+const funciones = require('../controller/crud');
 
-router.get("/saludo/", functiones.saludo);
-
-router.patch("/actu/:id", functiones.actu);
-
-router.get("/porid/:id", functiones.porid);
-
-router.post("/insertar", functiones.insertar);
-
-router.delete("/eliminar/:id", functiones.eliminar);
-
-router.put("/actualizar/:id", functiones.actualizar);
-
-router.get("/todos", functiones.todos);
+router.get("/saludo/", funciones.saludo);
+router.patch("/actu/:id", funciones.actu);
+router.get("/porid/:id", funciones.porid);
+router.post("/insertar", funciones.insertar);
+router.delete("/eliminar/:id", funciones.eliminar);
+router.put("/actualizar/:id", funciones.actualizar);
+router.get("/todos", funciones.todos);
 
 module.exports = router;
 
