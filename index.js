@@ -1,43 +1,45 @@
-require('dotenv').config()
-const express = require('express')
-const cors = require('cors')
-const db = require('./src/models/connection')
-const app = express()
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const db = require('./src/models/connection');
+const app = express();
 
-app.use(cors())
-app.use(express.json())
+app.use(cors());
+app.use(express.json());
 
+// Endpoint de Login
 app.post('/login', async (req, res) => {
   try {
-    const { usuario, password } = req.body
+    const { usuario, password } = req.body;
     const result = await db.query(
       'SELECT * FROM public.usuarios WHERE usuario = $1 AND password = $2',
       [usuario, password]
-    )
+    );
     if (result.rows.length > 0) {
-      const user = result.rows[0]
+      const user = result.rows[0];
       res.json({
         success: true,
         token: 'token_de_sesion_123',
         user: { usuario: user.usuario },
-      })
+      });
     } else {
-      res.status(401).json({ message: 'Credenciales inválidas' })
+      res.status(401).json({ message: 'Credenciales inválidas' });
     }
   } catch (err) {
-    console.error('[LOGIN ERROR]', err.message)
-    console.error('[LOGIN STACK]', err.stack)
-    res.status(500).json({ message: 'Error al iniciar sesión' })
+    console.error('[LOGIN ERROR]', err.message);
+    res.status(500).json({ message: 'Error al iniciar sesión' });
   }
-})
+});
 
-const crudRoutes = require('./src/routes/crud')
-app.use('/api/crud', crudRoutes)
 
-const frutasRoutes = require('./src/routes/carros')
-app.use('/api/carros', frutasRoutes)
+const crudRoutes = require('./src/routes/crud');
+app.use('/api/crud', crudRoutes);
 
-app.listen(3000, (err) => {
-  if (err) console.error(err)
-  else console.log('Listening on port 3000')
-})
+const carrosRoutes = require('./src/routes/carros');
+app.use('/api/carros', carrosRoutes);
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
