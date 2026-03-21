@@ -4,8 +4,14 @@ const cors = require('cors');
 const db = require('./src/models/connection');
 const app = express();
 
+// Middlewares
 app.use(cors());
 app.use(express.json());
+
+// Ruta base para verificar que la API responde
+app.get('/', (req, res) => {
+    res.send('API is running correctly!');
+});
 
 // Endpoint de Login
 app.post('/login', async (req, res) => {
@@ -38,8 +44,13 @@ app.use('/api/crud', crudRoutes);
 const carrosRoutes = require('./src/routes/carros');
 app.use('/api/carros', carrosRoutes);
 
+
+app.use((req, res) => {
+    res.status(404).json({ message: "Ruta no encontrada" });
+});
+
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server is running on port ${PORT}`);
 });
