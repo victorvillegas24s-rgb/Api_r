@@ -15,3 +15,6 @@ module.exports = {
     (text, params) =>
         pool.query(text,params)
 };
+
+
+
